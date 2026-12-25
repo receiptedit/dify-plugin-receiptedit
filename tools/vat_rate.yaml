@@ -1,0 +1,31 @@
+identity:
+  name: vat_rate
+  author: receiptedit
+  label:
+    en_US: VAT and GST rates by country
+description:
+  human:
+    en_US: VAT, GST or sales tax rates of a country, and of a province or state where they differ. No API key needed.
+  llm: 'Look up the VAT, GST or sales tax rates of a country: standard, reduced and zero rates with what they apply to, the tax number label and format, and coming changes. Give a two-letter country code, plus region for a province or state where the rate differs (for example CA and QC).'
+parameters:
+- name: country
+  type: string
+  required: true
+  label:
+    en_US: Country code
+  human_description:
+    en_US: Two-letter country code, for example DE, GB, IN or CA.
+  llm_description: Two-letter country code, for example DE, GB, IN or CA.
+  form: llm
+- name: region
+  type: string
+  required: false
+  label:
+    en_US: Province or state
+  human_description:
+    en_US: Optional province or state code or name, for example QC for Quebec.
+  llm_description: Optional province or state code or name, for example QC for Quebec.
+  form: llm
+extra:
+  python:
+    source: tools/vat_rate.py

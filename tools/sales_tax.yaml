@@ -1,0 +1,31 @@
+identity:
+  name: sales_tax
+  author: receiptedit
+  label:
+    en_US: US sales tax by ZIP or state
+description:
+  human:
+    en_US: Current US sales tax rate for a ZIP code (state, county, city and district parts) or for a state. No API key needed.
+  llm: Look up the current US sales tax rate. Give zip_code for the combined state and local rate at a ZIP code, with the parts and how exact the answer is, or state for the statewide base rate and the average combined rate. Use it before making a US receipt or invoice.
+parameters:
+- name: zip_code
+  type: string
+  required: false
+  label:
+    en_US: ZIP code
+  human_description:
+    en_US: US ZIP code, 5 digits or ZIP+4, for example 98101.
+  llm_description: US ZIP code, 5 digits or ZIP+4, for example 98101.
+  form: llm
+- name: state
+  type: string
+  required: false
+  label:
+    en_US: State
+  human_description:
+    en_US: US state name, slug or two-letter code, for example Texas or CA. Used when no ZIP code is given.
+  llm_description: US state name, slug or two-letter code, for example Texas or CA. Used when no ZIP code is given.
+  form: llm
+extra:
+  python:
+    source: tools/sales_tax.py

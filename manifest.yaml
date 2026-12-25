@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: receiptedit
+name: receiptedit
+label:
+  en_US: ReceiptEdit
+description:
+  en_US: "Free receipt maker and invoice generator: make receipts and invoices as PDF download links, and look up US sales tax by ZIP code and VAT or GST rates by country."
+icon: icon.svg
+resource:
+  memory: 134217728
+  permission: {}
+plugins:
+  tools:
+    - provider/receiptedit.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.14.0
+created_at: 2026-12-26T00:00:00.000000Z
+privacy: PRIVACY.md
+repo: https://github.com/receiptedit/dify-plugin-receiptedit
+contact: hello@receiptedit.com
+verified: false
+tags:
+  - business
+  - finance
+network:
+  domains:
+    - receiptedit.com

@@ -1,0 +1,21 @@
+# Not needed at runtime: kept out of the .difypkg
+tests/
+dist/
+PUBLISH.md
+CHANGELOG.md
+.github/
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+.git/
+.gitignore
+.difyignore
+*.difypkg
+PR-BODY.md

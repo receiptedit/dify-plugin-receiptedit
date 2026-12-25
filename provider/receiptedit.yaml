@@ -1,0 +1,30 @@
+identity:
+  author: receiptedit
+  name: receiptedit
+  label:
+    en_US: ReceiptEdit
+  description:
+    en_US: "Free receipt maker and invoice generator. Make receipts and invoices as PDF download links, and look up US sales tax by ZIP code and VAT or GST rates by country."
+  icon: icon.svg
+  tags:
+    - business
+    - finance
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: ReceiptEdit API key
+    placeholder:
+      en_US: re_live_...
+    help:
+      en_US: Optional. Only Create receipt and Create invoice need it. Get a free key (300 documents a month).
+    url: https://receiptedit.com/account/developer
+tools:
+  - tools/sales_tax.yaml
+  - tools/vat_rate.yaml
+  - tools/create_receipt.yaml
+  - tools/create_invoice.yaml
+extra:
+  python:
+    source: provider/receiptedit.py

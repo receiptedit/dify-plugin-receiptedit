@@ -1,0 +1,335 @@
+identity:
+  name: create_invoice
+  author: receiptedit
+  label:
+    en_US: Create invoice
+description:
+  human:
+    en_US: Make an invoice, quote, estimate, proforma invoice, credit note, purchase order or packing slip as a PDF or PNG and get a download link that works for 24 hours. Needs a free ReceiptEdit API key.
+  llm: Make an invoice (or a quote, estimate, proforma invoice, credit note, purchase order or packing slip) as a PDF or PNG file and return a download link that works for 24 hours. Give the seller, the buyer and the items with prices, and optionally number, dates, tax rate, currency, notes and terms. Totals and tax are worked out by ReceiptEdit.
+parameters:
+- name: seller_name
+  type: string
+  required: true
+  label:
+    en_US: Seller name
+  human_description:
+    en_US: Seller business or person name.
+  llm_description: Seller business or person name.
+  form: llm
+- name: seller_address
+  type: string
+  required: false
+  label:
+    en_US: Seller address
+  human_description:
+    en_US: Seller postal address. Separate lines with a line break.
+  llm_description: Seller postal address. Separate lines with a line break.
+  form: llm
+- name: seller_email
+  type: string
+  required: false
+  label:
+    en_US: Seller email
+  human_description:
+    en_US: Seller email address.
+  llm_description: Seller email address.
+  form: llm
+- name: seller_phone
+  type: string
+  required: false
+  label:
+    en_US: Seller phone
+  human_description:
+    en_US: Seller phone number.
+  llm_description: Seller phone number.
+  form: llm
+- name: seller_tax_id
+  type: string
+  required: false
+  label:
+    en_US: Seller tax ID
+  human_description:
+    en_US: Seller VAT, GST, EIN or other tax number to print.
+  llm_description: Seller VAT, GST, EIN or other tax number to print.
+  form: llm
+- name: buyer_name
+  type: string
+  required: false
+  label:
+    en_US: Buyer name
+  human_description:
+    en_US: Buyer business or person name.
+  llm_description: Buyer business or person name.
+  form: llm
+- name: buyer_address
+  type: string
+  required: false
+  label:
+    en_US: Buyer address
+  human_description:
+    en_US: Buyer postal address. Separate lines with a line break.
+  llm_description: Buyer postal address. Separate lines with a line break.
+  form: llm
+- name: buyer_email
+  type: string
+  required: false
+  label:
+    en_US: Buyer email
+  human_description:
+    en_US: Buyer email address.
+  llm_description: Buyer email address.
+  form: llm
+- name: buyer_phone
+  type: string
+  required: false
+  label:
+    en_US: Buyer phone
+  human_description:
+    en_US: Buyer phone number.
+  llm_description: Buyer phone number.
+  form: llm
+- name: buyer_tax_id
+  type: string
+  required: false
+  label:
+    en_US: Buyer tax ID
+  human_description:
+    en_US: Buyer VAT, GST, EIN or other tax number to print.
+  llm_description: Buyer VAT, GST, EIN or other tax number to print.
+  form: llm
+- name: items
+  type: string
+  required: true
+  label:
+    en_US: Items
+  human_description:
+    en_US: 'Lines on the document. One per line as: description; quantity; unit price. Or a JSON array of objects with description, quantity and unit_price.'
+  llm_description: 'The items. Either a JSON array like [{"description": "Latte", "quantity": 2, "unit_price": 4.75}] or one item per line as: description; quantity; unit price.'
+  form: llm
+- name: number
+  type: string
+  required: false
+  label:
+    en_US: Number
+  human_description:
+    en_US: Document number, for example R-1001.
+  llm_description: Document number, for example R-1001.
+  form: llm
+- name: date
+  type: string
+  required: false
+  label:
+    en_US: Date
+  human_description:
+    en_US: Date as YYYY-MM-DD. Defaults to today.
+  llm_description: Date as YYYY-MM-DD. Defaults to today.
+  form: llm
+- name: currency
+  type: string
+  required: false
+  label:
+    en_US: Currency
+  human_description:
+    en_US: ISO 4217 code such as USD, EUR, GBP or INR. Default USD.
+  llm_description: ISO 4217 code such as USD, EUR, GBP or INR. Default USD.
+  form: llm
+- name: tax_rate
+  type: number
+  required: false
+  label:
+    en_US: Tax rate (%)
+  human_description:
+    en_US: One tax for the whole document, in percent, for example 8.25.
+  llm_description: One tax for the whole document, in percent, for example 8.25.
+  form: llm
+- name: tax_label
+  type: string
+  required: false
+  label:
+    en_US: Tax label
+  human_description:
+    en_US: Name of the tax line, for example "Sales tax", "VAT" or "GST".
+  llm_description: Name of the tax line, for example "Sales tax", "VAT" or "GST".
+  form: llm
+- name: due_date
+  type: string
+  required: false
+  label:
+    en_US: Due date
+  human_description:
+    en_US: Due date as YYYY-MM-DD.
+  llm_description: Due date as YYYY-MM-DD.
+  form: llm
+- name: valid_until
+  type: string
+  required: false
+  label:
+    en_US: Valid until
+  human_description:
+    en_US: For quotes, estimates and proforma invoices, as YYYY-MM-DD.
+  llm_description: For quotes, estimates and proforma invoices, as YYYY-MM-DD.
+  form: llm
+- name: discount
+  type: number
+  required: false
+  label:
+    en_US: Discount
+  human_description:
+    en_US: Amount taken off the subtotal before tax.
+  llm_description: Amount taken off the subtotal before tax.
+  form: llm
+- name: shipping
+  type: number
+  required: false
+  label:
+    en_US: Shipping
+  human_description:
+    en_US: Shipping added after tax.
+  llm_description: Shipping added after tax.
+  form: llm
+- name: terms
+  type: string
+  required: false
+  label:
+    en_US: Terms
+  human_description:
+    en_US: Terms printed on the invoice.
+  llm_description: Terms printed on the invoice.
+  form: llm
+- name: payment_details
+  type: string
+  required: false
+  label:
+    en_US: How to pay
+  human_description:
+    en_US: How to pay, for example bank details.
+  llm_description: How to pay, for example bank details.
+  form: llm
+- name: document_type
+  type: select
+  required: false
+  label:
+    en_US: Document type
+  human_description:
+    en_US: Kind of document. Default invoice.
+  llm_description: Kind of document. Default invoice.
+  form: llm
+  options:
+  - value: invoice
+    label:
+      en_US: Invoice
+  - value: quote
+    label:
+      en_US: Quote
+  - value: estimate
+    label:
+      en_US: Estimate
+  - value: proforma
+    label:
+      en_US: Proforma invoice
+  - value: credit_note
+    label:
+      en_US: Credit note
+  - value: purchase_order
+    label:
+      en_US: Purchase order
+  - value: packing_slip
+    label:
+      en_US: Packing slip
+- name: layout
+  type: select
+  required: false
+  label:
+    en_US: Layout
+  human_description:
+    en_US: Default classic.
+  llm_description: Default classic.
+  form: llm
+  options:
+  - value: classic
+    label:
+      en_US: Classic
+  - value: modern
+    label:
+      en_US: Modern
+- name: notes
+  type: string
+  required: false
+  label:
+    en_US: Notes
+  human_description:
+    en_US: Note printed at the bottom.
+  llm_description: Note printed at the bottom.
+  form: llm
+- name: language
+  type: select
+  required: false
+  label:
+    en_US: Language
+  human_description:
+    en_US: Language of the printed labels. Default English.
+  llm_description: Language of the printed labels. Default English.
+  form: llm
+  options:
+  - value: en
+    label:
+      en_US: English
+  - value: es
+    label:
+      en_US: Spanish
+  - value: fr
+    label:
+      en_US: French
+  - value: de
+    label:
+      en_US: German
+  - value: pt
+    label:
+      en_US: Portuguese
+  - value: it
+    label:
+      en_US: Italian
+  - value: nl
+    label:
+      en_US: Dutch
+  - value: hi
+    label:
+      en_US: Hindi
+  - value: ar
+    label:
+      en_US: Arabic
+  - value: zh
+    label:
+      en_US: Chinese (Simplified)
+  - value: ja
+    label:
+      en_US: Japanese
+- name: format
+  type: select
+  required: false
+  label:
+    en_US: File type
+  human_description:
+    en_US: PDF or PNG. Default PDF.
+  llm_description: PDF or PNG. Default PDF.
+  form: llm
+  options:
+  - value: pdf
+    label:
+      en_US: PDF
+  - value: png
+    label:
+      en_US: PNG
+- name: extra_fields
+  type: string
+  required: false
+  label:
+    en_US: Extra fields (JSON)
+  human_description:
+    en_US: 'Any other field from the ReceiptEdit API as a JSON object, for example {"qr_code": "https://example.com/pay"}. See https://receiptedit.com/api/v1/openapi.json.'
+  llm_description: 'Any other field from the ReceiptEdit API as a JSON object, for example {"qr_code": "https://example.com/pay"}. See https://receiptedit.com/api/v1/openapi.json.'
+  form: llm
+extra:
+  python:
+    source: tools/create_invoice.py

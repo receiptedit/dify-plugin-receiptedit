@@ -1,0 +1,18 @@
+[project]
+name = "dify-plugin-receiptedit"
+version = "0.1.0"
+description = "Dify plugin for ReceiptEdit, the free receipt maker and invoice generator."
+requires-python = ">=3.12"
+dependencies = [
+    "dify_plugin>=0.9.0,<0.12.0",
+    "receiptedit>=1.0.0,<2.0.0",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = ["S101"]

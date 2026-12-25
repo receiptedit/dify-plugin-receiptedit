@@ -1,0 +1,31 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pytest ruff
+      - run: ruff check .
+      # Offline tests plus the free live lookups (no key, nothing is counted).
+      - run: pytest tests
+        env:
+          RECEIPTEDIT_LIVE: "1"
+      - name: Package with the Dify plugin CLI
+        run: |
+          gh release download -R langgenius/dify-plugin-daemon --pattern "dify-plugin-linux-amd64" --dir "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/dify-plugin-linux-amd64"
+          "$RUNNER_TEMP/dify-plugin-linux-amd64" plugin package . -o "$RUNNER_TEMP/receiptedit.difypkg"
+        env:
+          GH_TOKEN: ${{ github.token }}

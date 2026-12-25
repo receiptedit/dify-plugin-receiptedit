@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>ReceiptEdit</title>
+  <rect x="2" y="2" width="252" height="252" rx="56" fill="#136fec"/>
+  <rect x="51" y="67" width="152" height="21" rx="10.5" fill="#ffffff"/>
+  <rect x="51" y="117" width="152" height="21" rx="10.5" fill="#ffffff"/>
+  <rect x="50" y="165" width="96" height="21" rx="10.5" fill="#ffffff"/>
+  <path d="M167 180 L181 194 L212 160" fill="none" stroke="#40dd86" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
